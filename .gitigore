@@ -1,6 +1,7 @@
 # Python 编译文件
 __pycache__/
 *.py[cod]
+*.pyc
 *$py.class
 
 setting.json

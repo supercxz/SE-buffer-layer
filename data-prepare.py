@@ -5,7 +5,7 @@ from pymatgen.io.cif import CifWriter
 warnings.filterwarnings("ignore")
 
 # 使用 API key 初始化 MPRester
-mpr = MPRester(api_key="RVtCSJCsgiKrM059ZGSaZVqPYgBoapvO")
+mpr = MPRester(api_key="OnQDHiVv3hzqx6p2")
 
 id_list_all = open("./data_load/id_list_vrh.txt", 'r').readlines()
 epoch = 0
@@ -15,7 +15,8 @@ for mp in id_list_all:
     print('epoch: ', epoch)
     structure = mpr.get_structure_by_material_id(name)
     cif_writer = CifWriter(structure)
-    cif_writer.write_file("./data/sample-classification/" + name + ".cif")
+    cif_writer.write_file("./data/my/" + name + ".cif")
+    break
 
 
 # # 使用 API key 初始化 MPRester

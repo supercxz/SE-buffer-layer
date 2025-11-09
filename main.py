@@ -93,23 +93,47 @@ parser.add_argument('--n-h', default=1, type=int, metavar='N',
                     help='number of hidden layers after pooling')
 
 
+# args_list = [
+#     './data/test',  # data_options 参数的示例值，假设数据集位于 'path/to/data'
+#     '--task', 'classification',  # task 参数的示例值
+#     '--disable-cuda',  # 如果不想使用 CUDA，则包含这个选项
+#     '-j', '4',  # workers 参数的示例值，假设使用 4 个数据加载工作线程
+#     '--epochs', '200',  # epochs 参数的示例值
+#     '--start-epoch', '0',  # start-epoch 参数的示例值
+#     '-b', '2',  # batch-size 参数的示例值，假设批量大小为 70
+#     '--lr', '0.01',  # learning-rate 参数的示例值
+#     '--lr-milestones', '50', '75',  # lr-milestones 参数的示例值，假设里程碑在第 50 和 75 个 epoch
+#     '--momentum', '0.9',  # momentum 参数的示例值
+#     '--weight-decay', '0.0005',  # weight-decay 参数的示例值
+#     '--print-freq', '10',  # print-freq 参数的示例值
+#     '--resume', './path/checkpoint.pth.tar',  # resume 参数的示例值，假设检查点位于 'path/to/checkpoint'
+#     '--train-ratio', '0.8',  # train-ratio 参数的示例值，假设训练集占 80%
+#     '--val-ratio', '0.2',  # val-ratio 参数的示例值，假设验证集占 10%
+#     '--test-ratio', '0',  # test-ratio 参数的示例值，假设测试集占 10%
+#     '--optim', 'Adam',  # optim 参数的示例值，假设使用 Adam 优化器
+#     '--atom-fea-len', '64',  # atom-fea-len 参数的示例值
+#     '--h-fea-len', '128',  # h-fea-len 参数的示例值
+#     '--n-conv', '3',  # n-conv 参数的示例值，假设有 3 个卷积层
+#     '--n-h', '1'  # n-h 参数的示例值，假设有 1 个隐藏层
+# ]
+
 args_list = [
-    './data/test',  # data_options 参数的示例值，假设数据集位于 'path/to/data'
-    '--task', 'classification',  # task 参数的示例值
-    # '--disable-cuda',  # 如果不想使用 CUDA，则包含这个选项
+    './data/conductivity_data',  # data_options 参数的示例值，假设数据集位于 'path/to/data'
+    '--task', 'regression',  # task 参数的示例值
+    '--disable-cuda',  # 如果不想使用 CUDA，则包含这个选项
     '-j', '4',  # workers 参数的示例值，假设使用 4 个数据加载工作线程
-    '--epochs', '200',  # epochs 参数的示例值
+    '--epochs', '50',  # epochs 参数的示例值
     '--start-epoch', '0',  # start-epoch 参数的示例值
-    '-b', '2',  # batch-size 参数的示例值，假设批量大小为 70
+    '-b', '100',  # batch-size 参数的示例值，假设批量大小为 70
     '--lr', '0.01',  # learning-rate 参数的示例值
     '--lr-milestones', '50', '75',  # lr-milestones 参数的示例值，假设里程碑在第 50 和 75 个 epoch
     '--momentum', '0.9',  # momentum 参数的示例值
     '--weight-decay', '0.0005',  # weight-decay 参数的示例值
     '--print-freq', '10',  # print-freq 参数的示例值
-    '--resume', './path/checkpoint.pth.tar',  # resume 参数的示例值，假设检查点位于 'path/to/checkpoint'
-    '--train-ratio', '0.8',  # train-ratio 参数的示例值，假设训练集占 80%
+    # '--resume', './path/checkpoint.pth.tar',  # resume 参数的示例值，假设检查点位于 'path/to/checkpoint'
+    '--train-ratio', '0.6',  # train-ratio 参数的示例值，假设训练集占 80%
     '--val-ratio', '0.2',  # val-ratio 参数的示例值，假设验证集占 10%
-    '--test-ratio', '0',  # test-ratio 参数的示例值，假设测试集占 10%
+    '--test-ratio', '0.2',  # test-ratio 参数的示例值，假设测试集占 10%
     '--optim', 'Adam',  # optim 参数的示例值，假设使用 Adam 优化器
     '--atom-fea-len', '64',  # atom-fea-len 参数的示例值
     '--h-fea-len', '128',  # h-fea-len 参数的示例值
@@ -252,7 +276,7 @@ def main(task):
 
     # test best model
     logging.info('---------Evaluate Model on Test Set---------------')
-    best_checkpoint = torch.load('model_best.pth.tar')
+    best_checkpoint = torch.load('model_best.pth.tar', weights_only=False)
     model.load_state_dict(best_checkpoint['state_dict'])
     validate(test_loader, model, criterion, normalizer, test=True)
 
