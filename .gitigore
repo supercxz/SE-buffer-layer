@@ -1,0 +1,44 @@
+# Python 编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+setting.json
+
+# 虚拟环境和依赖管理
+venv/
+ENV/
+env/
+.venv/
+pipenv/
+Pipfile.lock
+poetry.lock
+*.egg-info/
+dist/
+build/
+
+# 日志和临时文件
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.swn
+
+# IDE 和编辑器文件
+*.idea/
+*.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 依赖缓存
+~/.cache/
+
+# 私人配置文件
+.env  # 存储 API 密钥等敏感信息
+*.env
+secrets.py
