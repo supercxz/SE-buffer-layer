@@ -201,7 +201,7 @@ def main(task):
                                                        'classification' else False)
     '''微调模型'''
     if task == 'finetune':
-        checkpoint = torch.load("./model/bandgap-0.1/model_best.pth.tar")
+        checkpoint = torch.load("./model/cxz-li_ion_conductivity/model_best_fold2.pth.tar", weights_only=False, map_location='cpu')
         model.load_state_dict(checkpoint["state_dict"])
         # for param in model.embedding.parameters():
         #     param.requires_grad = False
@@ -588,5 +588,5 @@ def adjust_learning_rate(optimizer, epoch, k):
 
 
 if __name__ == '__main__':
-    task = 'train'
+    task = 'finetune'
     main(task)
